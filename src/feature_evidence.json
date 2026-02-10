@@ -1,0 +1,65 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-guestbook-ui-to-display-each-message-author-s-quiz-score-next-to-their-name-or-in-the-message-header-area-for-every-guestbook-entry-with-a-clear-fallback-when-no-score-is-available",
+      "featureTitle": "Update the Guestbook UI to display each message author’s quiz score next to their name (or in the message header area) for every guestbook entry, with a clear fallback when no score is available.",
+      "files": [
+        "frontend/src/features/guestbook/GuestbookPage.tsx",
+        "frontend/src/features/guestbook/formatGuestbook.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-new-my-profile-page-where-authenticated-users-can-view-and-update-their-profile-at-minimum-display-name-using-the-existing-backend-profile-apis-and-provide-an-unauthenticated-state-that-prompts-the-user-to-sign-in",
+      "featureTitle": "Add a new \"My Profile\" page where authenticated users can view and update their profile (at minimum: display name) using the existing backend profile APIs, and provide an unauthenticated state that prompts the user to sign in.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/profile/MyProfilePage.tsx",
+        "frontend/src/features/profile/useUserProfile.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-my-profile-to-the-main-header-navigation-desktop-and-mobile-and-ensure-it-follows-the-existing-active-route-styling-behavior",
+      "featureTitle": "Add \"My Profile\" to the main header navigation (desktop and mobile) and ensure it follows the existing active-route styling behavior.",
+      "files": [
+        "frontend/src/components/layout/Header.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

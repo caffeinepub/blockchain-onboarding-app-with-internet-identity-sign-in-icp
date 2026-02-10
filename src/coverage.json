@@ -1,0 +1,91 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T00:18:22.497Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 5,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-15",
+        "summary": "Update the backend guestbook data returned by `getGuestbookEntries` so that each returned guestbook entry includes the message author’s latest quiz score (and total questions) when available, so the score is visible whenever guestbook messages are shown.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Update the Guestbook UI to display each message author’s quiz score next to their name (or in the message header area) for every guestbook entry, with a clear fallback when no score is available.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/guestbook/formatGuestbook.ts",
+          "frontend/src/features/guestbook/GuestbookPage.tsx",
+          "frontend/src/features/guestbook/useGuestbook.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/guestbook/formatGuestbook.ts",
+          "frontend/src/features/guestbook/GuestbookPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Add a new \"My Profile\" page where authenticated users can view and update their profile (at minimum: display name) using the existing backend profile APIs, and provide an unauthenticated state that prompts the user to sign in.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/profile/useUserProfile.ts",
+          "frontend/src/features/profile/MyProfilePage.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/profile/useUserProfile.ts",
+          "frontend/src/features/profile/MyProfilePage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Add \"My Profile\" to the main header navigation (desktop and mobile) and ensure it follows the existing active-route styling behavior.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/layout/Header.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/layout/Header.tsx"
+        ]
+      },
+      {
+        "id": "REQ-19",
+        "summary": "If backend guestbook entry types are extended to include score fields, add/adjust upgrade migration logic so previously stored guestbook entries remain readable after upgrade, with safe defaults for newly-added fields.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/features/guestbook/GuestbookPage.tsx",
+    "frontend/src/features/guestbook/formatGuestbook.ts",
+    "frontend/src/features/profile/MyProfilePage.tsx",
+    "frontend/src/features/profile/useUserProfile.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

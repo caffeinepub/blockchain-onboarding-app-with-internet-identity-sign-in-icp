@@ -1,0 +1,76 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Guestbook score display + My Profile page",
+  "requirements": [
+    {
+      "id": "REQ-16",
+      "summary": "Show each guestbook message author's latest quiz score (with fallback) in the Guestbook UI while preserving polling updates.",
+      "acceptanceCriteria": [
+        "Each guestbook message shows a score label in the UI when score data is present (example user-facing format: \"Score: 3/5\").",
+        "If score data is not present for an entry, the UI shows a neutral fallback (example: \"Score: Not taken yet\") without breaking layout.",
+        "The live polling behavior remains (entries update automatically), and score changes become visible after the next poll refresh."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/guestbook/formatGuestbook.ts",
+          "operation": "modify",
+          "description": "Add a small formatter/helper to render a quiz-score label for a guestbook entry, handling optional/absent score fields defensively (e.g., missing/undefined score or totalQuestions) and returning an English fallback label when unavailable."
+        },
+        {
+          "path": "frontend/src/features/guestbook/GuestbookPage.tsx",
+          "operation": "modify",
+          "description": "Update the message header UI to display the formatted score label next to the author name (or within the header area) for every entry, and ensure layout remains stable with a neutral English fallback when score data is missing."
+        },
+        {
+          "path": "frontend/src/features/guestbook/useGuestbook.ts",
+          "operation": "modify",
+          "description": "Keep the existing periodic polling behavior intact (refetchInterval stays enabled) and, if needed for TypeScript safety, introduce a local UI-facing type (e.g., entry with optional score fields) so the UI can handle absent score fields without breaking."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Add a new My Profile page that lets authenticated users view and update their display name using existing backend profile APIs, and shows a sign-in prompt when unauthenticated.",
+      "acceptanceCriteria": [
+        "A new route/page exists for \"My Profile\" and uses English user-facing text (e.g., page title: \"My Profile\").",
+        "When authenticated, the page loads the caller’s current profile and shows a form to edit the display name and save it.",
+        "Saving updates the backend via the authenticated actor pattern and reflects the updated name in the UI after save.",
+        "When unauthenticated, the page does not attempt authenticated calls and instead shows an English prompt to sign in."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/profile/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for profile read/write using the authenticated actor pattern: fetch the caller profile only when authenticated, and provide a save mutation that updates the cache after success. Use the selected \"authorization\" component guidance for authentication-aware fetching and cache clearing patterns. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/profile/MyProfilePage.tsx",
+          "operation": "create",
+          "description": "Implement the \"My Profile\" page UI in English: authenticated state loads and displays current profile, offers a display-name edit form with save button and success/error handling; unauthenticated state shows an English prompt to sign in and avoids authenticated calls. Use shadcn-ui components already present in the project where appropriate (e.g., Card/Button patterns) for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register a new route (e.g., \"/profile\") wired to the new MyProfilePage component so the page is navigable within the existing TanStack Router route tree."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Add My Profile to the main header navigation (desktop and mobile) with existing active-route styling and mobile menu behavior.",
+      "acceptanceCriteria": [
+        "The header shows a \"My Profile\" navigation item on desktop and mobile menus.",
+        "The \"My Profile\" item uses the same active-route styling rules used by the other navigation items.",
+        "Clicking the nav item navigates to the profile page and closes the mobile menu (consistent with existing navigation behavior)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Add a \"My Profile\" navigation item to both desktop and mobile nav sections, reuse the existing currentPath-based active styling logic, and route via the existing handleNavigation function to ensure the mobile menu closes on navigation."
+        }
+      ]
+    }
+  ]
+}

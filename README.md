@@ -1,2 +1,3 @@
-# blockchain-onboarding-app-with-internet-identity-sign-in-icp
-Exported from Caffeine project: Blockchain onboarding app with Internet Identity sign-in (ICP)
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

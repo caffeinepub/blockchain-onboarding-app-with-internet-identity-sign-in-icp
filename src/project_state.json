@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 11,
+  "summary": "Build an onboarding app that helps users discover the blockchain ecosystem and create an account via ICP (Internet Computer).",
+  "architectural_notes": [
+    "Use ICP-based identity/account creation as the signup/auth mechanism.",
+    "Live guestbook/chat should be available only to authenticated users (registered via Internet Identity).",
+    "Guestbook messages should display a user-facing display name resolved from onboarding/profile data stored per authenticated principal (not just the raw principal).",
+    "Guestbook UI/data should be able to show a user attribute (latest quiz score) resolved per authenticated principal, with a safe fallback when no score exists."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-authentication-via-internet-identity-icp-so-users-can-create-sign-in-to-an-account-and-the-ui-reflects-authenticated-vs-unauthenticated-state-e-g-sign-in-button-user-principal-display-sign-out",
+      "title": "Implement authentication via Internet Identity (ICP) so users can create/sign in to an account and the UI reflects authenticated vs unauthenticated state (e.g., sign-in button, user principal display, sign-out).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-onboarding-flow-that-introduces-users-to-the-blockchain-ecosystem-with-step-based-content-e-g-5-8-steps-include-at-minimum-fundamentals-blocks-transactions-wallets-keys-tokens-smart-contracts-canisters-common-scams-safety-and-what-internet-computer-is",
+      "title": "Create an onboarding flow that introduces users to the blockchain ecosystem with step-based content (e.g., 5–8 steps). Include at minimum: fundamentals (blocks/transactions), wallets & keys, tokens, smart contracts/canisters, common scams/safety, and what Internet Computer is.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-connect-the-frontend-onboarding-flow-to-the-backend-progress-apis-using-react-query-so-that-authenticated-users-automatically-resume-where-they-left-off-and-completion-is-saved",
+      "title": "Connect the frontend onboarding flow to the backend progress APIs using React Query so that authenticated users automatically resume where they left off and completion is saved.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-lightweight-learning-reinforcement-element-a-short-end-of-onboarding-quiz-e-g-5-multiple-choice-questions-with-a-results-screen-save-only-the-latest-score-for-authenticated-users",
+      "title": "Add a lightweight learning reinforcement element: a short end-of-onboarding quiz (e.g., 5 multiple-choice questions) with a results screen. Save only the latest score for authenticated users.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-coherent-visual-theme-and-apply-it-consistently-across-the-app-colors-typography-spacing-components-theme-must-avoid-blue-purple-as-primary-colors-and-should-feel-beginner-friendly-and-educational",
+      "title": "Create a coherent visual theme and apply it consistently across the app (colors, typography, spacing, components). Theme must avoid blue/purple as primary colors and should feel beginner-friendly and educational.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-glossary-view-with-beginner-terms-e-g-wallet-seed-phrase-gas-fees-token-smart-contract-canister-principal-internet-identity-and-make-it-accessible-from-the-main-navigation",
+      "title": "Add a glossary view with beginner terms (e.g., wallet, seed phrase, gas/fees, token, smart contract/canister, principal, Internet Identity) and make it accessible from the main navigation.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-homepage-landing-page-hero-section-to-include-a-short-attribution-intro-paragraph-that-mentions-the-company-name-dmc-technologies-and-includes-a-link-to-https-www-dmc-technologies-fr-user-facing-text-to-add-english-dmc-technologies-helps-you-open-your-first-crypto-account-and-discover-the-world-of-blockchain-with-the-internet-computer-learn-more-on-our-website-the-learn-more-on-our-website-portion-must-be-an-anchor-link-to-https-www-dmc-technologies-fr-open-in-a-new-tab-with-safe-rel-attributes",
+      "title": "Update the homepage (landing page) hero section to include a short attribution/intro paragraph that mentions the company name “DMC Technologies” and includes a link to https://www.dmc-technologies.fr.\n\nUser-facing text to add (English):\n“DMC Technologies helps you open your first crypto account and discover the world of blockchain with the Internet Computer. Learn more on our website.”\n\nThe “Learn more on our website” portion must be an anchor link to https://www.dmc-technologies.fr (open in a new tab, with safe rel attributes).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-new-guestbook-page-in-the-react-app-that-displays-messages-and-allows-authenticated-users-to-post-new-messages-with-near-real-time-updates-implemented-via-periodic-polling-no-websockets",
+      "title": "Create a new Guestbook page in the React app that displays messages and allows authenticated users to post new messages, with near-real-time updates implemented via periodic polling (no WebSockets).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-navigation-access-to-the-guestbook-from-the-main-header-navigation-desktop-and-mobile-and-ensure-it-follows-the-existing-active-route-styling-behavior",
+      "title": "Add navigation access to the Guestbook from the main header navigation (desktop and mobile) and ensure it follows the existing active-route styling behavior.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-guestbook-data-flow-uses-the-existing-authenticated-actor-pattern-useactor-and-handles-identity-changes-correctly-e-g-after-login-logout",
+      "title": "Ensure the guestbook data flow uses the existing authenticated actor pattern (useActor) and handles identity changes correctly (e.g., after login/logout).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-guestbook-ui-to-show-the-message-author-s-onboarding-chosen-display-name-from-the-guestbook-entry-payload-instead-of-showing-only-the-shortened-principal-with-a-safe-fallback-to-the-shortened-principal-when-no-display-name-is-available",
+      "title": "Update the Guestbook UI to show the message author’s onboarding-chosen display name (from the guestbook entry payload) instead of showing only the shortened principal, with a safe fallback to the shortened principal when no display name is available.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-guestbook-ui-to-display-each-message-author-s-quiz-score-next-to-their-name-or-in-the-message-header-area-for-every-guestbook-entry-with-a-clear-fallback-when-no-score-is-available",
+      "title": "Update the Guestbook UI to display each message author’s quiz score next to their name (or in the message header area) for every guestbook entry, with a clear fallback when no score is available.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-my-profile-page-where-authenticated-users-can-view-and-update-their-profile-at-minimum-display-name-using-the-existing-backend-profile-apis-and-provide-an-unauthenticated-state-that-prompts-the-user-to-sign-in",
+      "title": "Add a new \"My Profile\" page where authenticated users can view and update their profile (at minimum: display name) using the existing backend profile APIs, and provide an unauthenticated state that prompts the user to sign in.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-my-profile-to-the-main-header-navigation-desktop-and-mobile-and-ensure-it-follows-the-existing-active-route-styling-behavior",
+      "title": "Add \"My Profile\" to the main header navigation (desktop and mobile) and ensure it follows the existing active-route styling behavior.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Onboarding app to introduce users to the blockchain universe and allow account creation via ICP",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Persist onboarding progress per authenticated user (which step they are on, and whether onboarding is completed) in the Motoko backend keyed by the user principal.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add homepage copy that mentions the company name “DMC Technologies” and links to https://www.dmc-technologies.fr",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add a live guestbook/chat feature so registered (authenticated) users can discuss in real time",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add backend guestbook storage and APIs to support an authenticated live guestbook where signed-in users can post messages and fetch recent messages.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Show the user’s onboarding-chosen display name next to their messages in the authenticated Guestbook (store/resolve display name per principal)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Update the backend guestbook data returned by `getGuestbookEntries` so each entry includes the author’s display name from that author’s saved user profile (the display name the user chose during onboarding), and ensure `addGuestbookEntry` stores/returns this display name for new messages.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Display each authenticated user’s latest quiz score in the live Guestbook alongside their messages (score visible whenever shown in the guestbook).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Add a “My Profile” tab/page where authenticated users can view and configure their profile (e.g., display name and related onboarding profile fields).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Update the backend guestbook data returned by `getGuestbookEntries` so that each returned guestbook entry includes the message author’s latest quiz score (and total questions) when available, so the score is visible whenever guestbook messages are shown.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "If backend guestbook entry types are extended to include score fields, add/adjust upgrade migration logic so previously stored guestbook entries remain readable after upgrade, with safe defaults for newly-added fields.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Blockchain onboarding app with Internet Identity sign-in (ICP)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

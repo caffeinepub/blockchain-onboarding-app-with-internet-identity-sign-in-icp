@@ -1,0 +1,63 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T00:18:22.493Z",
+  "summary": "Implemented a new My Profile page with profile fetch/save hooks and added a Profile route plus desktop header navigation. Guestbook UI formatting now includes a score label with fallback text. Backend introduces new guestbook entry fields for score/totalQuestions and adds migration code, but the backend score behavior appears to be stored-at-post-time and non-optional, which does not match the requested 'latest score at fetch time' and optional/absent score requirements; mobile nav addition for My Profile is not evidenced in the truncated diff.",
+  "missing_requirements": [
+    {
+      "id": "REQ-15",
+      "requirement": "Guestbook entries returned by getGuestbookEntries include the author’s latest quiz score (and total questions) when available, and omit/leave empty via optional type when not available; score reflects latest saved quiz result at fetch time.",
+      "reason": "Backend type uses non-optional Nat fields (score/totalQuestions) and sets defaults (0,0) when posting; this indicates score is stored on the entry at creation time rather than computed as the author’s latest quiz result at fetch time, and it cannot be absent/optional when no quiz result exists.",
+      "evidence": [
+        "backend/main.mo (public type EnhancedGuestbookEntry has `score : Nat` and `totalQuestions : Nat`)",
+        "backend/main.mo (addGuestbookEntry retrieves quizResults.get(caller) and falls back to (0,0))"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "requirement": "Add “My Profile” to the main header navigation on both desktop and mobile menus, with existing active-route styling and mobile-menu close behavior.",
+      "reason": "The diff shows a 'My Profile' item in the Desktop Navigation, but the mobile menu portion is truncated/not shown, so adding it to the mobile menu cannot be verified from the provided evidence.",
+      "evidence": [
+        "frontend/src/components/layout/Header.tsx (shows Desktop Navigation button for '/profile'; mobile menu section is truncated)"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "requirement": "If guestbook entry types are extended to include score fields, adjust upgrade migration logic so previously stored guestbook entries remain readable after upgrade with safe defaults for newly-added fields (ideally optional/null).",
+      "reason": "Migration sets `score = 0` and `totalQuestions = 0` (non-optional), which does not satisfy the requirement for safe defaults that preserve 'empty/absent' semantics for older entries when no score exists (especially given REQ-15’s optional/absent requirement).",
+      "evidence": [
+        "backend/migration.mo (NewGuestbookEntry uses `score : Nat` and `totalQuestions : Nat`; run() sets both to 0 for migrated entries)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Introduced a separate backend migration module file and wired it into the actor via `(with migration = Migration.run)`.",
+      "reason": "The BuildRequest constraints specify that the backend must remain a single Motoko actor with all logic in backend/main.mo; adding backend/migration.mo and importing it adds backend logic outside main.mo and was not requested as a feature.",
+      "evidence": [
+        "backend/migration.mo (new file)",
+        "backend/main.mo (imports `Migration \"migration\"` and uses `(with migration = Migration.run)`)"
+      ]
+    },
+    {
+      "description": "Added a backend API `getUserProfile(user : Principal)` with admin/self access control.",
+      "reason": "The BuildRequest only asks for a My Profile page using existing backend profile APIs; it does not request adding a new profile lookup endpoint.",
+      "evidence": [
+        "backend/main.mo (public query func getUserProfile(user : Principal) : async ?UserProfile)"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/features/guestbook/GuestbookPage.tsx",
+    "frontend/src/features/guestbook/formatGuestbook.ts",
+    "frontend/src/features/profile/MyProfilePage.tsx",
+    "frontend/src/features/profile/useUserProfile.ts",
+    "project_state.json"
+  ]
+}

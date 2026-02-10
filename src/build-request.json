@@ -1,0 +1,124 @@
+{
+  "kind": "build_request",
+  "title": "Show users' quiz scores in the live Guestbook and add a My Profile page",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "text": "Update the backend guestbook data returned by `getGuestbookEntries` so that each returned guestbook entry includes the message author’s latest quiz score (and total questions) when available, so the score is visible whenever guestbook messages are shown.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "je veux que chaque fois que le score des utilisateurs apparaissent dans le live guestbook."
+        ]
+      },
+      "acceptanceCriteria": [
+        "For any guestbook entry returned by `getGuestbookEntries`, the response includes the author’s latest quiz score data when that author has a saved quiz result.",
+        "If an author has no saved quiz result, the response still returns the entry and the score field is empty/absent via an optional type (not a trap).",
+        "Scores reflect the author’s latest saved quiz result at fetch time (i.e., updating a quiz result changes what is shown in the guestbook on the next poll).",
+        "Existing authorization behavior remains unchanged (must be signed in to view messages)."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Update the Guestbook UI to display each message author’s quiz score next to their name (or in the message header area) for every guestbook entry, with a clear fallback when no score is available.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "je veux que chaque fois que le score des utilisateurs apparaissent dans le live guestbook."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each guestbook message shows a score label in the UI when score data is present (example user-facing format: \"Score: 3/5\").",
+        "If score data is not present for an entry, the UI shows a neutral fallback (example: \"Score: Not taken yet\") without breaking layout.",
+        "The live polling behavior remains (entries update automatically), and score changes become visible after the next poll refresh."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Add a new \"My Profile\" page where authenticated users can view and update their profile (at minimum: display name) using the existing backend profile APIs, and provide an unauthenticated state that prompts the user to sign in.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Et je veux un onglet my profile pour configuré un profil"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new route/page exists for \"My Profile\" and uses English user-facing text (e.g., page title: \"My Profile\").",
+        "When authenticated, the page loads the caller’s current profile and shows a form to edit the display name and save it.",
+        "Saving updates the backend via the authenticated actor pattern and reflects the updated name in the UI after save.",
+        "When unauthenticated, the page does not attempt authenticated calls and instead shows an English prompt to sign in."
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Add \"My Profile\" to the main header navigation (desktop and mobile) and ensure it follows the existing active-route styling behavior.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Et je veux un onglet my profile pour configuré un profil"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The header shows a \"My Profile\" navigation item on desktop and mobile menus.",
+        "The \"My Profile\" item uses the same active-route styling rules used by the other navigation items.",
+        "Clicking the nav item navigates to the profile page and closes the mobile menu (consistent with existing navigation behavior)."
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "If backend guestbook entry types are extended to include score fields, add/adjust upgrade migration logic so previously stored guestbook entries remain readable after upgrade, with safe defaults for newly-added fields.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "je veux que chaque fois que le score des utilisateurs apparaissent dans le live guestbook."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Upgrading the canister does not trap due to guestbook entry type changes.",
+        "Previously stored guestbook entries are still returned by `getGuestbookEntries` after upgrade.",
+        "Newly-added score-related fields default safely (e.g., optional/null) for older entries."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor with all logic in backend/main.mo.",
+    "Do not edit frontend immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "Guestbook live updates must continue to use periodic polling (no WebSockets).",
+    "Use English for any user-facing text added as part of these changes."
+  ],
+  "nonGoals": [
+    "Adding third-party authentication providers (only Internet Identity is supported).",
+    "Adding real-time transport (WebSockets) for guestbook updates.",
+    "Adding additional profile fields beyond what is needed to configure a basic user profile (unless already supported by the backend)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
